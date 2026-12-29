@@ -1,0 +1,5 @@
+# Never commit real settings, passphrases or SSH keys
+*.env
+!examples/*.env
+id_*
+known_hosts
