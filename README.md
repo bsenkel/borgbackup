@@ -22,9 +22,12 @@ This example keeps everything in `/srv/docker/borgbackup`, but any folder works.
    BORG_REPO=user@example.com:backup
    BORG_PASSPHRASE=change-me
    BORG_RSH=ssh -i /ssh/id_ed25519 -o UserKnownHostsFile=/ssh/known_hosts
+   BORG_HOST_ID=borgbackup@my-server
    ```
 
-   Make it readable for root only:
+   `BORG_HOST_ID` can be any name, but must be unique for each machine. Without it, an interrupted backup can block all later ones.
+
+   Make the file readable for root only:
 
    ```bash
    sudo chmod 600 /srv/docker/borgbackup/borgbackup.env
