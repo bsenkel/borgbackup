@@ -45,7 +45,9 @@ This example keeps everything in `/srv/docker/borgbackup`, but any folder works.
      ghcr.io/bsenkel/borgbackup:1.4 create --stats ::{now} /data
    ```
 
-   Before the first backup, run it once with `init --encryption=repokey-blake2` instead of `create ...`.
+Before the first backup, run it once with `init --encryption=repokey-blake2` instead of `create ...`.
+
+Run `sudo docker pull ghcr.io/bsenkel/borgbackup:1.4` from time to time to get the latest build.
 
 > [!IMPORTANT]
-> Keep the passphrase and the output of `borg key export` outside of the server. Without them, the backup cannot be restored.
+> Keep the passphrase and the output of `borg key export` outside of the server. Without the passphrase, the backup cannot be restored.
